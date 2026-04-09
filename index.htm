@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pump 34 Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: Arial;
+            background: #111;
+            color: #eee;
+            padding: 20px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+            background: #1b1b1b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #333;
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+            min-height: 48px;
+            white-space: normal;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        .correct {
+            background: #14532d !important;
+        }
+
+        .wrong {
+            background: #7f1d1d !important;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #question {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        #review p {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 16px;
+                border-radius: 10px;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+                line-height: 1.25;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+                line-height: 1.35;
+            }
+
+            p {
+                font-size: 0.98rem;
+                line-height: 1.45;
+            }
+
+            button {
+                padding: 14px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 14px;
+                border-radius: 8px;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            h3 {
+                font-size: 1rem;
+            }
+
+            button {
+                font-size: 15px;
+                min-height: 46px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Rescue 33 Quiz (Where is The?)</h2>
+        <p id="progress"></p>
+        <h3 id="question"></h3>
+        <div id="answers"></div>
+        <button id="next" class="hidden">Next</button>
+        <button onclick="location.reload()">Restart</button>
+
+        <div id="results" class="hidden">
+            <h2>Results</h2>
+            <p id="score"></p>
+            <div id="review"></div>
+        </div>
+    </div>
+
+    <script>
+        let quiz = [{
+                q: " Spreader with Hand Pump and Hose",
+                a: ["Cabinet 1 Top Shelf", "Cabinet 1 Middle Shelf", "Cabinet 1 Botom Shelf", "Cabinet 3"],
+                correct: 0
+            },
+            {
+                q: " Cribbing ",
+                a: [" Cabinet 1", "Cabinet 5", "Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Dry Chem Extinguisher",
+                a: [" Cabinet 1", "Cabinet 5", "Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Spare SCBA Cylinders (9)",
+                a: [" Cabinet 1", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Sharp Protectors (10)",
+                a: [" Cabinet 1", "Cabinet 5", "Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 2x Spare SCBA Cylidners",
+                a: ["Fender", "Cabinet 5", "Cabinet 7", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Cribbing Bases ",
+                a: [" Cabinet 1", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 2x Life Jackets",
+                a: [" Cabinet 2", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Water Rescue Helmets",
+                a: [" Cabinet 2", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Throw Ropes",
+                a: [" Cabinet 2", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Water Rescue Rope 200ft(Blue Bag)",
+                a: [" Cabinet 2", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Life Safety Rope 200ft(Red Bag)",
+                a: [" Cabinet 2", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Pick Head Fire Axe",
+                a: [" Cabinet 5", "Cabinet 2", "Cabinet 3", "Cabinet 1"],
+                correct: 0
+            },
+            {
+                q: " Water Extinguisher",
+                a: [" Cabinet 3", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 4ft D Ring Pike Pole",
+                a: [" Cabinet 3", "Cabinet 5", "Cabinet 1", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 2x Scott Air Packs",
+                a: [" Cabinet 3", "Cabinet 5", "Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Dry Chemical Extniguisher",
+                a: [" Cabinet 3", "Cabinet 5", "Cabinet 1", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Set of Irons",
+                a: [" Cabinet 3", "Cabinet 5", "Cabinet 1", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Honda 5000 Gas Generator",
+                a: [" Cabinet 4", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 2x Extension Cord Bags",
+                a: [" Cabinet 4", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Low Tripod Ground Light",
+                a: [" Cabinet 4", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Trailer Hitch Receptacle with Pin",
+                a: [" Cabinet 4", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Flat Mouth Shovel",
+                a: [" Cabinet 5", "Cabinet 6", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Impact Driver",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Bolt cutters",
+                a: [" Cabinet 5", "Cabinet 6", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Sledgehammer",
+                a: [" Cabinet 5", "Cabinet 1", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Dry Chem Extinguisher",
+                a: [" Cabinet 5", "Cabinet 6", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 4x Boxes of Medical Gloves",
+                a: [" Cabinet 6", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Box N95 Masks",
+                a: [" Cabinet 6", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " DECON Pack and Supplies",
+                a: [" Cabinet 6", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Cuddle Blankets",
+                a: [" Cabinet 6", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 2x Back Boards",
+                a: [" Cabinet 6", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Air Cylinder for Tools",
+                a: [" Cabinet 6", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Booster Cables",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Traffic Triangles",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Tyvek Coveralls",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 1", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Bio Bags",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 1", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Sawzall",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Case of Water",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 2x Wheel Chock",
+                a: [" Cabinet 7", "Cabinet 5", "Under the Hood", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Hacksaw and Blades",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Can of Mixed Gas",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Wrench Sets",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Crow Bar",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+
+            {
+                q: " Tool Box ",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Screwdrivers",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Vise Grips",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Pry Bar",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Waterpump Plyers",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Medical Bag",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 1", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " AED ",
+                a: [" Cabinet 7", "Cabinet 5", "Cabinet 3", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Black PPE Bag",
+                a: [" Rear Seat ", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: "TIC",
+                a: [" Interior/Glovebox ", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 4x Orange Flashlights",
+                a: [" Interior/Glovebox ", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 5x Fire Brooms",
+                a: [" Rear Top Cabinet ", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: "  6ft NY Hook",
+                a: [" Rear Top Cabinet ", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 6ft Pike Pole",
+                a: [" Rear Top Cabinet ", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Water Rescue Kit",
+                a: [" Rear Top Cabinet ", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Round Mouth Shovel",
+                a: [" Rear Top Cabinet ", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 6ft Pike Pole",
+                a: [" Rear Top Cabinet ", "Cabinet 5", "Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+
+
+            
+            
+
+        ];
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+        }
+
+        function randomFrom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function balanceAnswerPositions(questions) {
+            const slotCounts = [0, 0, 0, 0];
+
+            return questions.map(q => {
+                const correctText = q.a[q.correct];
+                const wrongAnswers = q.a.filter((_, i) => i !== q.correct);
+
+                shuffleArray(wrongAnswers);
+
+                const minCount = Math.min(...slotCounts);
+                const candidateSlots = [];
+                for (let i = 0; i < 4; i++) {
+                    if (slotCounts[i] === minCount) candidateSlots.push(i);
+                }
+
+                const correctSlot = randomFrom(candidateSlots);
+                slotCounts[correctSlot]++;
+
+                const newAnswers = [];
+                let wrongIndex = 0;
+
+                for (let i = 0; i < 4; i++) {
+                    if (i === correctSlot) newAnswers.push(correctText);
+                    else newAnswers.push(wrongAnswers[wrongIndex++]);
+                }
+
+                return {
+                    q: q.q,
+                    a: newAnswers,
+                    correct: correctSlot
+                };
+            });
+        }
+
+        shuffleArray(quiz);
+        quiz = balanceAnswerPositions(quiz);
+
+        let current = 0,
+            score = 0,
+            userAnswers = [];
+
+        function loadQuestion() {
+            document.getElementById("next").classList.add("hidden");
+            const q = quiz[current];
+            document.getElementById("question").innerText = q.q;
+            document.getElementById("progress").innerText = `${current+1}/${quiz.length}`;
+            const answersDiv = document.getElementById("answers");
+            answersDiv.innerHTML = "";
+
+            q.a.forEach((ans, i) => {
+                const btn = document.createElement("button");
+                btn.innerText = ans;
+                btn.onclick = () => selectAnswer(i);
+                answersDiv.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(i) {
+            const correct = quiz[current].correct;
+            const buttons = document.querySelectorAll("#answers button");
+
+            buttons.forEach((b, index) => {
+                b.disabled = true;
+                if (index === correct) b.classList.add("correct");
+                if (index === i && i !== correct) b.classList.add("wrong");
+            });
+
+            if (i === correct) score++;
+
+            userAnswers.push({
+                q: quiz[current].q,
+                your: quiz[current].a[i],
+                correct: quiz[current].a[correct],
+                isCorrect: i === correct
+            });
+
+            document.getElementById("next").classList.remove("hidden");
+        }
+
+        document.getElementById("next").onclick = () => {
+            current++;
+            if (current < quiz.length) loadQuestion();
+            else showResults();
+        };
+
+        function showResults() {
+            document.getElementById("question").style.display = "none";
+            document.getElementById("answers").style.display = "none";
+            document.getElementById("next").style.display = "none";
+
+            document.getElementById("results").classList.remove("hidden");
+            document.getElementById("score").innerText = `Score: ${score}/${quiz.length}`;
+
+            const review = document.getElementById("review");
+            review.innerHTML = "";
+
+            userAnswers.forEach(r => {
+                const div = document.createElement("div");
+                div.innerHTML = `
+      <p><b>${r.q}</b><br>
+      Your: ${r.your}<br>
+      Correct: ${r.correct}<br>
+      ${r.isCorrect ? "✅" : "❌"}</p>`;
+                review.appendChild(div);
+            });
+        }
+
+        loadQuestion();
+    </script>
+</body>
+
+</html>
